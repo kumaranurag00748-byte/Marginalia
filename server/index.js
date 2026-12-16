@@ -6,10 +6,10 @@ import booksRouter from './routes/books.js';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Enable CORS for the Vite React frontend
+// Enable CORS for local Vite dev or configured origins (Vercel serves both on one domain)
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: process.env.CLIENT_URL || true,
   })
 );
 app.use(express.json());
@@ -37,6 +37,10 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Book Notes API server running on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Book Notes API server running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
