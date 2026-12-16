@@ -30,7 +30,7 @@ export default function Header({ onAddBook }) {
           <h1 className="site-title">Marginalia</h1>
         </div>
         <p className="site-subtitle">
-          A personal reading archive—distilling key ideas, honest ratings, and late-night notes from every book on my shelf.
+          A personal reading archive- distilling key ideas, honest ratings, and late-night notes from every book on my shelf.
         </p>
       </div>
       <button type="button" className="btn btn-primary" onClick={onAddBook}>
