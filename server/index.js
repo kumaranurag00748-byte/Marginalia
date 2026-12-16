@@ -26,9 +26,15 @@ app.use('/api/books', booksRouter);
 app.use((err, _req, res, _next) => {
   console.error('Server error:', err);
 
-  if (err.code === '28P01' || err.code === 'ENOTFOUND' || err.message?.includes('DATABASE_URL')) {
+  if (
+    !process.env.DATABASE_URL ||
+    err.code === '28P01' ||
+    err.code === 'ENOTFOUND' ||
+    err.code === 'ECONNREFUSED' ||
+    err.message?.includes('DATABASE_URL')
+  ) {
     return res.status(503).json({
-      error: 'Database connection failed. Please check your Neon DATABASE_URL in server/.env.',
+      error: 'Database connection failed. Please check your Neon DATABASE_URL environment variable.',
     });
   }
 
