@@ -1,4 +1,4 @@
-# Book Notes Capstone
+# Marginalia
 
 A full-stack book notes and reading log web application inspired by [Derek Sivers' Book Notes](https://sive.rs/book). Built for the Complete Web Development Bootcamp Capstone Project using **React (Vite)**, **Express.js**, **Axios**, **PostgreSQL (Neon)**, and the **Open Library Covers & Search API**.
 
